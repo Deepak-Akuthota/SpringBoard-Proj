@@ -81,7 +81,7 @@ export default function NetworkMonitoringPage() {
     try {
       const [list, current] = await Promise.all([
         api.get("/network/captures", { params: { limit: 50, offset: 0 } }),
-        api.get("/network/captures/status"),
+        api.get("/capture-agent/status"),
       ]);
       const items = list.data.items || [];
       setCaptures(items);
@@ -96,7 +96,7 @@ export default function NetworkMonitoringPage() {
 
   const refreshInterfaces = useCallback(async () => {
     try {
-      const response = await api.get("/network/interfaces");
+      const response = await api.get("/capture-agent/interfaces");
       const items = response.data.interfaces || [];
       setInterfaces(items);
       setInterfaceIndex((old) => old && items.some((i) => String(i.index) === old) ? old : String(items.find((i) => /wi-?fi/i.test(i.name || ""))?.index ?? items[0]?.index ?? ""));
@@ -152,7 +152,7 @@ export default function NetworkMonitoringPage() {
     if (!interfaceIndex || busy) return;
     setBusy(true); setError(""); setNotice("");
     try {
-      const r = await api.post("/network/captures/start", { interface_index: Number(interfaceIndex) });
+      const r = await api.post("/capture-agent/captures/start", { interface_index: Number(interfaceIndex) });
       setCaptureId(String(r.data.capture_id)); setNotice(`Capture started on ${r.data.interface_name}.`);
       await refreshCaptures(); setCaptureId(String(r.data.capture_id));
     } catch (e) { setError(getApiError(e)); }
@@ -163,7 +163,7 @@ export default function NetworkMonitoringPage() {
     const id = status.capture_id || captureId;
     if (!id || busy) return;
     setBusy(true); setError("");
-    try { await api.post(`/network/captures/${id}/stop`); setNotice("Capture stop requested. Saving packets…"); await refreshCaptures(); }
+    try { await api.post(`/capture-agent/captures/${id}/stop`); setNotice("Capture stop requested. Saving packets…"); await refreshCaptures(); }
     catch (e) { setError(getApiError(e)); }
     finally { setBusy(false); }
   }

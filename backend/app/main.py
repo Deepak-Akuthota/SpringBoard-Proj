@@ -18,7 +18,7 @@ from app.api.alerts import router as alerts_router
 from app.api.analytics import router as analytics_router
 from app.api.ai_detection import router as ai_detection_router
 from app.services.alert_management import worker_loop
-
+from app.api.capture_agent import router as capture_agent_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -62,7 +62,7 @@ app.include_router(intrusion_prediction_router, prefix=API_PREFIX)
 app.include_router(alerts_router, prefix=API_PREFIX)
 app.include_router(analytics_router, prefix=API_PREFIX)
 app.include_router(ai_detection_router, prefix=API_PREFIX)
-
+app.include_router(capture_agent_router, prefix=API_PREFIX)
 
 @app.get("/")
 def root():
