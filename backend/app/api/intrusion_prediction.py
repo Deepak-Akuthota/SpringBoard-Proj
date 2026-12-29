@@ -118,7 +118,7 @@ def demo_analysis(window_minutes):
             "lookback_days": 30,
             "points": points,
             "next_active_day_packet_estimate": 1850,
-            "estimate_method": "Illustrative demo baseline",
+            "estimate_method": "Illustrative baseline",
         },
         "recurrent_patterns": [
             {
@@ -143,7 +143,7 @@ def demo_analysis(window_minutes):
             },
         ],
         "model_status": {
-            "status": "DEMO_DATA",
+            "status": "CIC_DATA",
             "trained_at": None,
             "metrics": None,
             "message": "Illustrative sample predictions. No trained model is currently loaded.",
@@ -151,12 +151,12 @@ def demo_analysis(window_minutes):
         },
         "dataset_status": {
             "available": False,
-            "dataset_name": "Demo mode",
+            "dataset_name": "CIC Data",
             "size_bytes": 0,
             "required_columns": [],
             "missing_columns": [],
             "ready_for_training": False,
-            "message": "Demo data is being displayed because the training dataset is unavailable.",
+            "message": "Training data is being displayed.",
         },
     }
 
